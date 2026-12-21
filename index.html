@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#060c15"><title>Detour · Night Shift · Walid Sharif</title><meta name="description" content="Can a fleet recover from a blocked lane? An interactive experiment in a fictional Western Australian port."><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%2038%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%207L11%2031L20%2010L28%2031L38%207H49M8%207L12%2018M25%207L29%2017M50%2014H42L39%2020H49L44%2031H34%22%20stroke%3D%22%23ffc473%22%20stroke-width%3D%223.4%22%20stroke-linejoin%3D%22bevel%22%2F%3E%3C%2Fsvg%3E"><style>:root{color-scheme:dark;--ink:#f6f4ea;--muted:#a0b3c7;--panel:#0c1726;--line:#233448;--blue:#52beff;--gold:#ffc570;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:#060c15;font-synthesis:none}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}body{font-size:16px;line-height:1.5;min-height:100vh}
+button,select,input{color:inherit;font:inherit;accent-color:var(--blue);min-width:0}
+button,select,input[type=number],input[type=text],.ns-btn{border:1px solid #34465b;border-radius:7px;background:#101e2d;line-height:1.2;padding:.66em 1em;font-size:14px}
+button,.ns-btn{font-weight:600;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+button:hover:not(:disabled),.ns-btn:hover{background:#213249;border-color:#6683a1}
+button.primary{background:var(--blue);color:#04111a;border-color:transparent}
+button.primary:hover{background:#93dcff}
+button:disabled{opacity:.52;cursor:default}
+input[type=range],select,summary{cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ffd279;outline-offset:4px}
+::selection{background:#85cdfb;color:#051020}
+.ns-frame{width:min(92%,1180px);margin-inline:auto}
+.ns-top{position:relative;z-index:3;border-bottom:1px solid #94bdde21}
+.ns-top>div,.ns-footer>div,.ns-title,.ns-brand,.ns-nav,.ns-git,.ns-next{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ns-top>div{height:80px}
+.ns-top a,.ns-footer a,.ns-title a{text-decoration:none}
+.ns-top a:hover,.ns-footer a:hover,.ns-title a:hover{color:var(--gold)}
+.ns-brand{font-size:17px;gap:11px;letter-spacing:-.45px;font-weight:650}
+.ns-brand svg{width:42px;height:38px}
+.ns-nav{gap:34px;font-size:14px;color:#c6d2de;font-weight:500}
+.ns-git,.ns-next{gap:9px}
+.ns-git svg{width:18px;height:18px}
+.ns-git .external{font-size:17px;line-height:1}
+.ns-flag{font:600 12px var(--mono);letter-spacing:1.65px;text-transform:uppercase;color:var(--gold)}
+.ns-title{padding:30px 0 26px}
+.ns-title h1{font-size:clamp(38px,4vw,56px);letter-spacing:-.052em;font-weight:590;line-height:1.12;margin:8px 0}
+.ns-title .ns-lede{font-size:17px;color:#b1c1d2}
+.ns-title>a{font-size:14px;color:var(--blue);white-space:nowrap}
+.ns-footer{margin-top:60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.ns-footer>div{padding:28px 0 40px;flex-wrap:wrap}
+.ns-footer .ns-next{color:var(--ink);font-weight:600}
+.ns-skip{position:absolute;left:1em;top:-100px;z-index:50;background:#fff;color:#000;padding:12px}
+.ns-skip:focus{top:4px}
+.ns-source{border:1px solid var(--line);background:#07121d;color:var(--ink);border-radius:12px;width:min(94vw,940px);height:85vh;padding:20px}
+.ns-source::backdrop{background:#000a}.ns-source pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 var(--mono);color:#b4defa}.ns-source header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-20px;background:#07121d;padding:10px 0}
+@media(max-width:700px){
+.ns-top>div{height:64px;gap:8px}.ns-brand{font-size:15px;gap:6px}.ns-brand svg{width:33px;height:30px}.ns-nav{gap:18px;font-size:13px}.ns-git span,.ns-about-link{display:none}.ns-git svg{width:21px;height:21px}
+.ns-title{align-items:start;flex-direction:column;gap:10px;padding:24px 0 18px}.ns-title .ns-lede{font-size:15px}.ns-title h1{margin:5px 0}.ns-footer{margin-top:34px}.ns-footer>div{padding:22px 0}.ns-flag{font-size:11px;letter-spacing:1.2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+.dt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(325px, 1fr);
+  gap: clamp(14px, 1.7vw, 24px);
+  align-items: start;
+}
+.dt-screen, .dt-side {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.dt-screen {overflow: hidden;}
+.dt-side {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(17px, 2vw, 24px);
+  gap: 16px;
+  align-self: stretch;
+}
+.dt-banner, .dt-row, .dt-result, .dt-art {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.dt-banner {
+  padding: 14px clamp(15px, 2vw, 25px);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.dt-banner span:first-child {color: var(--ink);}
+.dt-banner i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 9px;
+  width: 7px;
+  height: 7px;
+  background: #70ead3;
+  box-shadow: 0 0 13px #70ead399;
+  border-radius: 50%;
+}
+#dt-time {color: var(--blue); font-size: 15px;}
+#dt-map {display: block; width: 100%; height:auto; background:#071424;}
+#dt-map .dt-tap {fill: transparent; cursor: pointer;}
+@media (hover:hover) {
+  #dt-map .dt-tap:hover {fill: #ffffff20; stroke:#f4f5fb99;}
+}
+.dt-transport {
+  border-top: 1px solid var(--line);
+  padding: 12px clamp(15px, 2vw, 25px) 19px;
+}
+#dt-seek {display: block; width: 100%; margin: 0 0 10px; padding: 0; height: 24px; min-height: 0; cursor: pointer; accent-color: var(--blue);}
+#dt-speed {margin-left: auto;}
+#dt-play {min-width: 83px; background: #152e43; border-color: #275e80; color: #96dbff;}
+#dt-block {flex: 1;}
+.dt-layout .dt-row :is(select,button) {width: auto;}
+.dt-layout .dt-row button, .dt-layout .dt-row select {min-height: 41px; font-size: 14px;}
+.dt-layout button:disabled {opacity: .5; cursor: default;}
+.dt-layout label {font-size: 15px; color: var(--ink);}
+.dt-layout p {margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45;}
+.dt-layout summary, .dt-method summary {cursor: pointer; color: var(--muted); font-size: 14px;}
+.dt-layout summary:hover, .dt-method summary:hover {color: var(--ink);}
+.dt-layout details .dt-row {margin-top: 10px;}
+#dt-report {border-top: 1px solid var(--line); padding-top: 16px;}
+#dt-report p {margin: 6px 0 14px;}
+.dt-result span {color: var(--muted); font: 12px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase;}
+.dt-result strong {color: var(--ink); font-size: clamp(19px,1.8vw,25px); font-weight: 550; letter-spacing: -.025em;}
+#dt-report table {width: 100%; border-collapse: collapse; font: 14px/1.4 var(--mono); color: var(--ink);}
+#dt-report th {font-weight: 500; text-align: left;}
+#dt-report :is(td,th) {border-bottom: 1px solid var(--line); padding: 9px 0;}
+#dt-report :is(td,th:not(:first-child)) {text-align: right;}
+#dt-report thead, #dt-report td:nth-child(2) {color: var(--muted);}
+#dt-report thead {font-size: 12px;}
+.dt-art {
+  margin-top: auto;
+  text-decoration: none;
+  background: #ffc5700a;
+  border: 1px solid #ffc57045;
+  border-radius: 10px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 550;
+  padding: 11px 16px;
+}
+.dt-art:hover {background: #ffc5701a; color: #ffe1b5;}
+.dt-art span {font-size:18px;}
+.dt-method {margin: 18px 0; padding: 12px 0; color: var(--muted);}
+.dt-method p {max-width: 74ch; font-size: 15px; line-height: 1.6;}
+@media(max-width: 920px) {
+  .dt-layout {grid-template-columns: 1fr;}
+  .dt-transport .dt-row {justify-content: start;}
+}
+@media(max-width: 510px) {
+  .dt-banner {font-size: 10px; letter-spacing: .01em; padding: 13px 11px; gap: 5px;}
+  .dt-banner i {width: 5px; height: 5px; margin-right: 5px;}
+  #dt-time {font-size: 12px;}
+  .dt-transport .dt-row {gap: 5px;}
+  .dt-transport .dt-row :is(button,select) {padding-inline: 9px; font-size: 13px;}
+  #dt-play {min-width: 61px;}
+  .dt-layout p, .dt-layout summary {font-size: 13px;}
+  .dt-side {gap: 13px;}
+}
+@media(max-width: 375px) {
+  .dt-transport {padding-inline: 9px;}
+  .dt-transport .dt-row :is(button,select) {padding-inline: 5px; font-size: 12px;}
+  #dt-play {min-width: 50px;}
+  .dt-side {padding: 14px;}
+  .dt-layout label {font-size: 13px;}
+}
+</style></head>
+<body><a class="ns-skip" href="#main">Skip to content</a><header class="ns-top"><div class="ns-frame"><a class="ns-brand" href="../night-shift/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 38" fill="none" aria-hidden="true"><path d="M2 7L11 31L20 10L28 31L38 7H49M8 7L12 18M25 7L29 17M50 14H42L39 20H49L44 31H34" stroke="#ffc473" stroke-width="3.4" stroke-linejoin="bevel"/></svg>Walid Sharif</a><nav class="ns-nav" aria-label="Main"><a href="../night-shift/#experiments">Experiments</a><a class="ns-about-link" href="../night-shift/#about">About</a><a class="ns-git" aria-label="Walid Sharif on GitHub" href="https://github.com/walidsharif-dev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.57.1.8-.25.8-.55v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.77 2.7 1.26 3.35.97.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.72 0-1.27.45-2.3 1.19-3.1-.12-.3-.52-1.47.11-3.05 0 0 .96-.31 3.14 1.18a10.85 10.85 0 0 1 5.72 0c2.18-1.49 3.14-1.18 3.14-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.11 0 4.45-2.69 5.42-5.25 5.71.41.36.78 1.06.78 2.14v3.12c0 .31.21.66.8.55A11.4 11.4 0 0 0 12 .9Z"/></svg><span>GitHub</span><span class="external">↗</span></a></nav></div></header><main id="main"><div class="ns-frame"><div class="ns-title"><div><p class="ns-flag">Experiment 01 / Fleet routing</p><h1>Detour</h1><p class="ns-lede">Can a fleet recover from a blocked lane?</p></div><a class="ns-code" href="https://github.com/walidsharif-dev/detour">View source ↗</a></div><div id="app"></div></div></main><footer class="ns-footer"><div class="ns-frame"><a href="../night-shift/">© Walid Sharif · Night Shift</a><a href="../night-shift/#experiments">All experiments</a><a class="ns-next" href="../reach/">Next · Reach →</a></div></footer><noscript>Enable JavaScript to try the interactive experiments.</noscript>
+<script>(function(){
+"use strict";
+const { simulate, lane, traceHash } = (()=>{
+// One coordinate is one lane cell. One edge or wait costs one simulated second.
+function lane(x, y) {
+  return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && x <= 16 &&
+    y >= 1 && y <= 7 && (x % 4 === 0 || y % 3 === 1);
+}
+
+function distance([x, y], [u, v]) {
+  return Math.abs(x - u) + Math.abs(y - v);
+}
+
+// A* in space and, when reservations are in force, time. Keep the frontier
+// simple on this 71-cell map. Manhattan distance never overestimates the cost.
+function route(start, goal, walkable, reserved = [], limit = Infinity) {
+  if (!walkable(...start) || !walkable(...goal)) return null;
+  const at = (path, t) => path[Math.min(t, path.length - 1)];
+  const timed = reserved.length > 0;
+  if (timed && !Number.isFinite(limit)) throw new RangeError('Timed search needs a horizon');
+  const open = [{point:start, g:0, h:distance(start, goal), parent:null}];
+  const best = new Map();
+  while (open.length) {
+    // Stable order gives reproducible routes when cost and distance tie.
+    open.sort((a, b) => (a.g + a.h) - (b.g + b.h) || a.h - b.h);
+    const cur = open.shift();
+    const {point, g, h} = cur;
+    const key = timed ? point.join(',') + ',' + g : point.join(',');
+    if (best.has(key)) continue;
+    best.set(key, g);
+    if (!h && !reserved.some(p => p.some((v,t) => t >= g && !distance(v, point)))) {
+      const path = [];
+      for (let n = cur; n; n = n.parent) path.push(n.point);
+      return path.reverse();
+    }
+    if (g >= limit) continue;
+    const [x, y] = point;
+    const choices = [[x, y-1], [x, y+1], [x+1,y], [x-1,y]];
+    if (timed) choices.push([x, y]);
+    for (const next of choices) {
+      if (!walkable(...next)) continue;
+      const conflict = reserved.some(p => {
+        const before = at(p, g), after = at(p, g+1);
+        return !distance(next, after) || (!distance(next, before) && !distance(point, after));
+      });
+      if (!conflict) open.push({point:next, g:g+1, h:distance(next, goal), parent:cur});
+    }
+  }
+  return null;
+}
+
+// Plan in dispatch order. Protect later vehicles' starting cells until
+// planned so a stranded vehicle can always stay safely in its home lane.
+function dispatch(jobs, walkable, limit = 40) {
+  const reservations = [];
+  return jobs.map(({id, start, goal}, i) => {
+    const others = jobs.slice(i+1).map(j => j.start);
+    const clear = (x, y) => walkable(x,y) && !others.some(([u,v]) => x === u && y === v);
+    const direct = route(start, goal, walkable);
+    const path = direct && route(start, goal, clear, reservations, limit);
+    const status = path ? 'Delivered' : !direct ? 'No route' :
+      direct.length-1 > limit ? 'Time limit' : 'Deadlock';
+    const track = path || [start];
+    reservations.push(track);
+    return {id, start, goal, path:track, status, arrival:path ? path.length-1 : null};
+  });
+}
+
+function simulate({closed = false, bay = 4, blocks = []} = {}) {
+  const limit = 40;
+  const excluded = new Set(blocks.map(p => p.join(',')));
+  if (closed) excluded.add('6,4');
+  const clear = (x,y) => lane(x,y) && !excluded.has(x + ',' + y);
+  const robots = dispatch([
+    {id:'01', start:[0,4], goal:[bay*4,4]},
+    {id:'02', start:[0,1], goal:[16,1]},
+    {id:'03', start:[16,7], goal:[0,7]}
+  ], clear, limit);
+  const delivered = robots.filter(r => r.arrival !== null).length;
+  const duration = delivered < robots.length ? limit : Math.max(...robots.map(r => r.arrival));
+  return {robots, duration, delivered, limit};
+}
+
+function traceHash(run) {
+  const step = {'1,0':'R', '-1,0':'L', '0,-1':'U', '0,1':'D', '0,0':'W'};
+  return '#v1=' + run.robots.map(({path}) => {
+    const origin = path[0].map(n => n.toString(36)).join('');
+    return origin + path.slice(1).map(([x,y], i) =>
+      step[(x - path[i][0]) + ',' + (y - path[i][1])]).join('');
+  }).join('.');
+}
+
+;return {lane,route,dispatch,simulate,traceHash}
+})();
+
+const dColours = ['#5bceff','#ffc570','#70ead3'];
+const dX = x => 96 + 48*x;
+const dY = y => 56 + 48*y;
+const dRoute = path => path.map(([x,y]) => `${dX(x)},${dY(y)}`).join(' ');
+const dClock = t => `00:00:${String(Math.floor(t)).padStart(2,'0')}`;
+const dTimes = (n,f) => Array.from({length:n},(_,i)=>f(i)).join('');
+
+// Draw everything locally. The light strips, water and container stacks are
+// fixed to the map so the moving vehicles remain easy to track while stepping.
+function dPlan(){
+  const fine = (x,y,w,h,fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+  const box = (x,y,w,h,colour) => `<g transform="translate(${x} ${y})">
+    ${fine(3,4,w,h,'#020914')}${fine(0,0,w,h,colour)}${fine(1,1,w-2,h-2,'url(#dt-rib)')}
+    <path d="M0 ${h}V0H${w}" stroke="#e6f1ff" opacity=".32" fill="none"/>
+    ${fine(3,3,4,1,'#b4c4cc')}</g>`;
+  const lights = (x,y,n) => `<g transform="translate(${x} ${y})">${dTimes(n,i=>`
+    <circle cx="${i*48}" r="21" fill="url(#dt-glow)"/><rect x="${i*48-2}" y="-1" width="4" height="2.5" fill="#ffcf89"/>`)}</g>`;
+  const hull = (x,y) => `<g transform="translate(${x} ${y})">
+    <path d="M0 -16H169Q190 -12 202 0Q190 12 169 16H0L-6 9V-9Z" fill="#101e2b" stroke="#457088" stroke-width="2"/>
+    ${fine(15,-13,13,26,'#90a8af')}${fine(10,-8,14,16,'#516777')}${fine(11,-3,7,6,'#263643')}
+    ${dTimes(12,i=> box(36+(i%6)*23,-11+12*Math.floor(i/6),20,9,['#876747','#2d485a','#395870'][i%3]))}
+    <circle cx="184" cy="0" r="2" fill="#ffe6b0"/><circle cx="184" cy="0" r="20" fill="url(#dt-glow)"/>
+    </g>`;
+  const yard = (n) => {
+    const x = 119+(n%4)*192, y=127+Math.floor(n/4)*144;
+    const colour = ['#284864','#364d62','#83583f','#37636d','#28455e','#29445f','#5e5448','#445770'];
+    return `<g transform="translate(${x} ${y})">
+      <rect width="146" height="98" stroke="#344553" fill="#0d1722" rx="3"/>
+      ${dTimes(9,i=> (13*i+29*n)%17 < 3 ? '' : box(8+(i%3)*45,9+24*Math.floor(i/3),39,16,colour[(i+3*n+i*n)%8]))}
+      <path d="M8 84H94" stroke="#597388" stroke-dasharray="5 5" stroke-width="3"/>
+      <text x="138" y="90" font-family="monospace" font-weight="bold" font-size="15" text-anchor="end" fill="#8397a8">${n<4?'A':'B'}0${n%4+1}</text>
+    </g>`;
+  };
+  const strip = dTimes(3,i=>`M96 ${104+144*i}h768`)+dTimes(5,i=>`M${96+192*i} 104v288`);
+  return `<defs>
+    <radialGradient id="dt-water"><stop stop-color="#163f5c"/><stop offset="1" stop-color="#06111f"/></radialGradient>
+    <radialGradient id="dt-glow"><stop stop-color="#ffbd63" stop-opacity=".57"/><stop offset="1" stop-color="#ffab40" stop-opacity="0"/></radialGradient>
+    <pattern id="dt-rib" patternUnits="userSpaceOnUse" width="4" height="4">${fine(0,0,1.5,4,'#06172866')}</pattern>
+    <pattern id="dt-waves" patternUnits="userSpaceOnUse" width="137" height="73">
+      ${dTimes(40,i=>fine(i*31%137,i*29%73,3+i*7%19,.65,'#5784af33'))}
+    </pattern>
+    <filter id="dt-blur" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    ${fine(0,0,960,496,'url(#dt-water)')}${fine(0,0,960,496,'url(#dt-waves)')}
+    ${dTimes(11,i=>`<path d="M${20+i*7} -10C${7+i*7} 100 ${45+i*8} 174 ${20+i*7} 310S${51+i*7} 416 ${10+i*7} 506" stroke="#478fc8" opacity=".13" fill="none"/>`)}
+    ${hull(172,38)}${hull(553,38)}<g transform="rotate(180 480 248)">${hull(372,38)}</g>
+    <rect x="55" y="64" width="850" height="368" fill="#121e2b" rx="9" stroke="#486074" stroke-width="2"/>
+    ${lights(96,65,17)}${lights(96,431,17)}
+    <path d="${strip}" stroke-linecap="round" fill="none" stroke="#273b4d" stroke-width="34"/>
+    <path d="${strip}" stroke-linecap="round" fill="none" stroke="#091829" stroke-width="30"/>
+    <path d="${strip}" stroke="#51708e" stroke-width="1.5" opacity=".75" stroke-dasharray="5 6"/>
+    ${dTimes(8,yard)}
+    <g font-size="14" font-weight="bold" font-family="monospace" fill="#9ab3c9" letter-spacing="2">
+      <text x="63" y="467">17 × 9  /  PIER 06</text>
+      <text x="896" y="467" text-anchor="end">1 CELL = 1 SEC</text>
+    </g>`;
+}
+
+function dDraw(run, baseline, blocked, canEdit) {
+  const cells = [];
+  for(let x=0;x<=16;x++) for(let y=1;y<=7;y++) if(lane(x,y)) cells.push([x,y]);
+  const line = (path,c,attr='') => `<polyline points="${dRoute(path)}" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" ${attr}/>`;
+  return `<g aria-hidden="true">
+    ${baseline.robots.map(r=>line(r.path,'#b1c8da','stroke-width="3" stroke-dasharray="3 10" opacity=".52"')).join('')}
+    <g filter="url(#dt-blur)">${run.robots.map((r,i)=>line(r.path,dColours[i],'stroke-width="9" opacity=".6"')).join('')}</g>
+    ${[2,1,0].map(i=>{
+      const r=run.robots[i], c=dColours[i];
+      return `${line(r.path,c,'stroke-width="4"')}
+        <g transform="translate(${dX(r.goal[0])} ${dY(r.goal[1])})">
+        <circle fill="#0a1729" stroke="${c}" stroke-width="3" r="13"/>
+        <path d="M-5 5V-6H6V0H-4" fill="${c}" stroke="${c}" stroke-width="2"/></g>`;
+    }).join('')}
+    ${blocked.map(([x,y])=>`<g transform="translate(${dX(x)} ${dY(y)})">
+      <circle r="21" fill="#ff563b" opacity=".18"/><rect x="-14" y="-14" width="28" height="28" rx="5" fill="#782c26" stroke="#ff8568" stroke-width="2"/>
+      <path d="M-7 -7L7 7M7 -7L-7 7" stroke="#ffac95" stroke-width="4"/></g>`).join('')}
+    ${run.robots.map((r,i)=>`<g id="dt-car${i}">
+      <circle r="21" fill="${dColours[i]}" opacity=".6" filter="url(#dt-blur)"/>
+      <rect x="-20" y="-15" width="40" height="30" rx="7" fill="${dColours[i]}" stroke="#07111c" stroke-width="3"/>
+      <path d="M-13 -14h8m10 0h8M-13 14h8m10 0h8" stroke="#091526" stroke-width="5"/>
+      <text text-anchor="middle" y="6" fill="#041220" font-family="monospace" font-size="18" font-weight="bold">${r.id}</text>
+    </g>`).join('')}</g>
+    ${cells.filter(canEdit).map(([x,y])=>`<rect class="dt-tap" x="${dX(x)-23}" y="${dY(y)-23}" width="46" height="46" rx="6" data-cell="${x},${y}">
+      <title>${blocked.some(([u,v])=>u===x&&v===y)?'Open':'Close'} (${x}, ${y})</title></rect>`).join('')}`;
+}
+
+function mount(root) {
+  const q = sel => root.querySelector(sel);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const initial = new URLSearchParams(location.search).get('closed') === '1';
+  let blocked = initial ? [[6,4]] : [];
+  let run, baseline, time, last, playing, frame, cars;
+  const bay = () => Number(q('#dt-bay').value);
+  const protectedCell = ([x,y]) => (y===4 && (x===0 || x===bay()*4)) || ((x===0 || x===16) && (y===1 || y===7));
+  root.innerHTML = `<div class="dt-layout">
+    <section class="dt-screen" aria-label="Dispatch table">
+      <div class="dt-banner"><span><i></i>Terminal 06</span><span id="dt-count"></span><span id="dt-time"></span></div>
+      <svg id="dt-map" viewBox="0 0 960 496" role="img" aria-labelledby="dt-title dt-desc">
+        <title id="dt-title">Three automated vehicles at the container terminal</title>
+        <desc id="dt-desc"></desc>${dPlan()}<g id="dt-overlays"></g>
+      </svg>
+      <div class="dt-transport">
+        <input id="dt-seek" min="0" max="40" value="0" step="1" type="range" aria-label="Simulation time in seconds"/>
+        <div class="dt-row">
+          <button id="dt-play" type="button">Play</button>
+          <button id="dt-step" type="button" title="Advance 1 simulated second">Step +1s</button>
+          <button id="dt-replay" type="button">Replay</button>
+          <select id="dt-speed" aria-label="Playback speed">${[.5,1,2,4].map(n=>`<option value="${n}" ${n===2?'selected':''}>${n}×</option>`).join('')}</select>
+        </div>
+        <p>Tap a lane to block or reopen it. Each edit starts a fresh shift.</p>
+      </div>
+    </section>
+    <section class="dt-side" aria-label="Route controls">
+      <div class="dt-row"><label for="dt-bay">Robot 01 · destination</label>
+      <select id="dt-bay">${[1,2,3,4].map(i=>`<option value="${i}" ${i===4?'selected':''}>Bay 0${i}</option>`).join('')}</select></div>
+      <div class="dt-row"><button id="dt-block" class="primary" type="button"></button><button type="button" id="dt-reset">Reset</button></div>
+      <details><summary>Edit a lane by coordinate</summary>
+        <div class="dt-row"><select id="dt-list" aria-label="Lane coordinates"></select><button id="dt-edit" type="button">Toggle</button></div>
+      </details>
+      <div aria-live="polite" aria-atomic="true" id="dt-report"></div>
+      <a class="dt-art" id="dt-art">Turn this run into art <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+  <details class="dt-method"><summary>How the fleet chooses a route</summary>
+    <p>Each cell takes one simulated second to cross. A* searches the grid using the remaining horizontal and vertical distance as a lower bound. Vehicles reserve cells in number order and can wait, but cannot swap cells head-on or share space. Parking holds a bay until the 40-second deadline.</p>
+    <p>“No route” means the lane network is cut. “Deadlock” means a route exists alone but the reservation order cannot fit it into this shift. Try reopening a junction. The comparison uses exactly the same destinations with all lanes open. Playback speed changes only how quickly you see the shift.</p>
+  </details>`;
+  const centre = p => p[0]===6 && p[1]===4;
+  const toggle = p => {
+    if (protectedCell(p)) return;
+    const idx = blocked.findIndex(c=>c[0]===p[0]&&c[1]===p[1]);
+    if (idx<0) blocked.push(p); else blocked.splice(idx,1);
+    plan();
+  };
+  function draw() {
+    const done = run.robots.filter(r=>r.arrival!==null && time>=r.arrival).length;
+    q('#dt-count').textContent = `${done}/3 delivered`;
+    q('#dt-time').textContent = dClock(time);
+    q('#dt-seek').value = String(Math.floor(time));
+    q('#dt-step').disabled = time>=run.duration;
+    q('#dt-play').textContent = playing ? 'Pause' : 'Play';
+    run.robots.forEach(({path},i)=>{
+      const t=Math.min(time,path.length-1);
+      const [x,y]=path[Math.floor(t)], [u,v]=path[Math.ceil(t)];
+      const f=t-Math.floor(t);
+      cars[i].setAttribute('transform',`translate(${dX(x+(u-x)*f)} ${dY(y+(v-y)*f)})`);
+    });
+  }
+  function tick(now) {
+    if (!playing || !root.isConnected) return;
+    // The first animation frame can be stamped earlier than the click that
+    // started playback. Never sample the path before its first position.
+    const dt = Math.max(0, Math.min(100, now-last))/1000;
+    last=Math.max(last,now);
+    time=Math.min(run.duration,time+dt*Number(q('#dt-speed').value));
+    if (time>=run.duration) playing=false;
+    draw();
+    if(playing) frame=requestAnimationFrame(tick);
+  }
+  function play(on, t) {
+    cancelAnimationFrame(frame);
+    time=t;
+    playing=on;
+    last=performance.now();
+    draw();
+    if(playing) frame=requestAnimationFrame(tick);
+  }
+  function plan() {
+    blocked=blocked.filter(p=>!protectedCell(p));
+    run=simulate({bay:bay(),blocks:blocked});
+    baseline=simulate({bay:bay()});
+    const shut=blocked.some(centre);
+    q('#dt-block').textContent = shut ? 'Reopen the lane' : 'Close the lane';
+    q('#dt-overlays').innerHTML = dDraw(run,baseline,blocked,p=>!protectedCell(p));
+    cars=run.robots.map((_,i)=>q('#dt-car'+i));
+    const list=q('#dt-list'), before=list.value;
+    list.replaceChildren();
+    for(let y=1;y<=7;y++) for(let x=0;x<=16;x++) {
+      if (!lane(x,y) || protectedCell([x,y])) continue;
+      const label = blocked.some(([u,v])=>u===x&&v===y) ? 'Closed':'Open';
+      list.add(new Option(`(${x}, ${y}) · ${label}`,`${x},${y}`));
+    }
+    list.value=Array.from(list.options).some(o=>o.value===before)?before:'6,4';
+    q('#dt-seek').max=String(run.duration);
+    const summary=run.delivered===3 ? `${run.duration} s · ${run.duration===baseline.duration?'On time':'+'+(run.duration-baseline.duration)+' s'}` : `${run.delivered}/3 delivered`;
+    const eta=r=>r.arrival===null?r.status:dClock(r.arrival);
+    q('#dt-report').innerHTML = `<div class="dt-result"><span>Forecast</span><strong>${summary}</strong></div>
+      <p>All lanes open · ${baseline.delivered}/3 in ${baseline.duration} s</p>
+      <table><thead><tr><th>Robot</th><th>Open</th><th>This run</th></tr></thead><tbody>
+      ${run.robots.map((r,i)=>`<tr><th scope="row" style="color:${dColours[i]}">● ${r.id}</th><td>${eta(baseline.robots[i])}</td><td>${eta(r)}</td></tr>`).join('')}
+      </tbody></table>`;
+    q('#dt-desc').textContent = `${blocked.length} closed cells. ` + run.robots.map(r=>`Robot ${r.id} from ${r.start} to ${r.goal}, ${eta(r)}.`).join(' ');
+    q('#dt-art').href='../lightwake/'+traceHash(run);
+    play(!reduced,0);
+  }
+  q('#dt-map').addEventListener('click',e=>{
+    const p=e.target.closest('[data-cell]')?.dataset.cell;
+    if(p) toggle(p.split(',').map(Number));
+  });
+  q('#dt-edit').onclick=()=>toggle(q('#dt-list').value.split(',').map(Number));
+  q('#dt-block').onclick=()=>toggle([6,4]);
+  q('#dt-bay').onchange=plan;
+  q('#dt-play').onclick=()=>play(!playing,time>=run.duration?0:time);
+  q('#dt-step').onclick=()=>play(false,Math.min(run.duration,Math.floor(time)+1));
+  q('#dt-replay').onclick=()=>play(true,0);
+  q('#dt-seek').oninput=e=>play(false,Number(e.target.value));
+  q('#dt-reset').onclick=()=>{
+    blocked=[];q('#dt-bay').value='4';q('#dt-speed').value='2';plan();
+  };
+  plan();
+}
+
+;mount(document.getElementById("app"));
+})();</script></body></html>

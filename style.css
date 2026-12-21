@@ -1,0 +1,113 @@
+.dt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(325px, 1fr);
+  gap: clamp(14px, 1.7vw, 24px);
+  align-items: start;
+}
+.dt-screen, .dt-side {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.dt-screen {overflow: hidden;}
+.dt-side {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(17px, 2vw, 24px);
+  gap: 16px;
+  align-self: stretch;
+}
+.dt-banner, .dt-row, .dt-result, .dt-art {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.dt-banner {
+  padding: 14px clamp(15px, 2vw, 25px);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.dt-banner span:first-child {color: var(--ink);}
+.dt-banner i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 9px;
+  width: 7px;
+  height: 7px;
+  background: #70ead3;
+  box-shadow: 0 0 13px #70ead399;
+  border-radius: 50%;
+}
+#dt-time {color: var(--blue); font-size: 15px;}
+#dt-map {display: block; width: 100%; height:auto; background:#071424;}
+#dt-map .dt-tap {fill: transparent; cursor: pointer;}
+@media (hover:hover) {
+  #dt-map .dt-tap:hover {fill: #ffffff20; stroke:#f4f5fb99;}
+}
+.dt-transport {
+  border-top: 1px solid var(--line);
+  padding: 12px clamp(15px, 2vw, 25px) 19px;
+}
+#dt-seek {display: block; width: 100%; margin: 0 0 10px; padding: 0; height: 24px; min-height: 0; cursor: pointer; accent-color: var(--blue);}
+#dt-speed {margin-left: auto;}
+#dt-play {min-width: 83px; background: #152e43; border-color: #275e80; color: #96dbff;}
+#dt-block {flex: 1;}
+.dt-layout .dt-row :is(select,button) {width: auto;}
+.dt-layout .dt-row button, .dt-layout .dt-row select {min-height: 41px; font-size: 14px;}
+.dt-layout button:disabled {opacity: .5; cursor: default;}
+.dt-layout label {font-size: 15px; color: var(--ink);}
+.dt-layout p {margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45;}
+.dt-layout summary, .dt-method summary {cursor: pointer; color: var(--muted); font-size: 14px;}
+.dt-layout summary:hover, .dt-method summary:hover {color: var(--ink);}
+.dt-layout details .dt-row {margin-top: 10px;}
+#dt-report {border-top: 1px solid var(--line); padding-top: 16px;}
+#dt-report p {margin: 6px 0 14px;}
+.dt-result span {color: var(--muted); font: 12px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase;}
+.dt-result strong {color: var(--ink); font-size: clamp(19px,1.8vw,25px); font-weight: 550; letter-spacing: -.025em;}
+#dt-report table {width: 100%; border-collapse: collapse; font: 14px/1.4 var(--mono); color: var(--ink);}
+#dt-report th {font-weight: 500; text-align: left;}
+#dt-report :is(td,th) {border-bottom: 1px solid var(--line); padding: 9px 0;}
+#dt-report :is(td,th:not(:first-child)) {text-align: right;}
+#dt-report thead, #dt-report td:nth-child(2) {color: var(--muted);}
+#dt-report thead {font-size: 12px;}
+.dt-art {
+  margin-top: auto;
+  text-decoration: none;
+  background: #ffc5700a;
+  border: 1px solid #ffc57045;
+  border-radius: 10px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 550;
+  padding: 11px 16px;
+}
+.dt-art:hover {background: #ffc5701a; color: #ffe1b5;}
+.dt-art span {font-size:18px;}
+.dt-method {margin: 18px 0; padding: 12px 0; color: var(--muted);}
+.dt-method p {max-width: 74ch; font-size: 15px; line-height: 1.6;}
+@media(max-width: 920px) {
+  .dt-layout {grid-template-columns: 1fr;}
+  .dt-transport .dt-row {justify-content: start;}
+}
+@media(max-width: 510px) {
+  .dt-banner {font-size: 10px; letter-spacing: .01em; padding: 13px 11px; gap: 5px;}
+  .dt-banner i {width: 5px; height: 5px; margin-right: 5px;}
+  #dt-time {font-size: 12px;}
+  .dt-transport .dt-row {gap: 5px;}
+  .dt-transport .dt-row :is(button,select) {padding-inline: 9px; font-size: 13px;}
+  #dt-play {min-width: 61px;}
+  .dt-layout p, .dt-layout summary {font-size: 13px;}
+  .dt-side {gap: 13px;}
+}
+@media(max-width: 375px) {
+  .dt-transport {padding-inline: 9px;}
+  .dt-transport .dt-row :is(button,select) {padding-inline: 5px; font-size: 12px;}
+  #dt-play {min-width: 50px;}
+  .dt-side {padding: 14px;}
+  .dt-layout label {font-size: 13px;}
+}
