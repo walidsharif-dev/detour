@@ -1,11 +1,10 @@
-# Detour
+# Detour · Multi-robot pathfinding with A*
 
-Can a fleet recover from a blocked lane?
+Close (6, 4), then (6, 1). On the default route the last delivery moves from 16 to 22 to 28 simulated seconds.
 
-**[Try Detour](https://walidsharif-dev.github.io/detour/)** · [Night Shift portfolio](https://walidsharif-dev.github.io/night-shift/) · [Walid Sharif](https://github.com/walidsharif-dev)
+**[Try Detour](https://walidsharif-dev.github.io/detour/)** · [Watch the 36-second film](https://walidsharif-dev.github.io/detour/watch.html) · [Transcript](media/TRANSCRIPT.md) · [Release notes](RELEASE.md)
 
-[![Detour running in a desktop browser](preview.jpg)](https://walidsharif-dev.github.io/detour/)
-
+[![The three harbour lanes and the central bypass around a closure](media/cover.jpg)](https://walidsharif-dev.github.io/detour/)
 
 ## Run the midnight shift
 
@@ -27,21 +26,27 @@ The **Open** column uses identical starts, destinations, priority and time limit
 
 A missing geographical path gives **No route**. A shortest path longer than the deadline gives **Time limit**. **Deadlock** means the chosen reservations cannot produce a feasible schedule within the deadline even though a vehicle could complete the route alone. A stranded vehicle stays at its starting cell. Fixed priority can miss solutions that require an earlier vehicle to yield. The model omits vehicle dimensions, acceleration and turning clearance.
 
-Next, evaluate all six priority orders for the same closures. Compare delivery count first, then the last delivery time, to measure how much dispatch priority matters.
+Compare the [six priority orders](https://github.com/walidsharif-dev/night-shift#when-a-different-dispatch-order-helps) on the same grid in Night Shift. For example, block (12, 1) to reproduce a scheduling failure in the default order.
 
 ## Run and verify
 
-Use Node.js 24. There are no package downloads, API keys or runtime dependencies. Run these commands from this repository.
+Use Node.js 24. The build needs no package downloads, hosted model or API key.
 
 ```sh
 node --test test.mjs verify-types.mjs
 node build.mjs
 ```
 
-Open `dist/index.html` directly for this experiment. To follow links between projects, serve sibling folders under their repository names or use the published sites. The preview in the release bundle includes all six pages in one file.
+[The model](engine.mjs) calculates the result. [The interface](app.mjs) reads inputs and draws the view. [The build](build.mjs) combines both with the styles and shell into `dist/index.html`. Open that file directly for a single experiment. For the full journey, serve sibling project folders under their repository names. [Setup and feedback](CONTRIBUTING.md) explains how.
 
-The build checks syntax, runtime data types and model behaviour before producing a self-contained HTML page. The Pages workflow tests pull requests. It publishes successful builds from main when Pages uses GitHub Actions. The standalone browser entry point is `app.mjs`, and `engine.mjs` contains the calculation model.
+[Full screenshot](preview.jpg) · [Animated excerpt](media/preview.webp) · [Download MP4](media/demo.mp4) · [English captions](media/demo.vtt)
+
+## What comes next
+
+Start from Bay 04, close (12, 1) and record each robot’s status. Explain why a complete path for a single robot can still fail with reservations.
+
+[Roadmap](ROADMAP.md) · [Issues](https://github.com/walidsharif-dev/detour/issues) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
 
 ## Credits
 
-Part of Walid Sharif’s Night Shift, developed with AI assistance from OpenAI Codex. The fictional data, graphics and interface were created for this project. The GitHub mark identifies the profile link and belongs to GitHub. No third-party runtime libraries, tracking scripts or hosted fonts are included.
+This fictional experiment is part of [Night Shift](https://walidsharif-dev.github.io/night-shift/), a portfolio by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia. The project uses simulated data and was developed with assistance from OpenAI Codex. The GitHub mark identifies the profile link and belongs to GitHub. The recording shows the local application with simulated inputs. The code and artwork have no general reuse licence.

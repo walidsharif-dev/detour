@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+How much time does a blocked lane cost a fleet?
+
+00:00:04.000 --> 00:00:08.500
+Three robots travel one cell per second. Playback runs at 2×.
+
+00:00:08.500 --> 00:00:13.000
+Close the middle lane. A* searches for a way around it.
+
+00:00:13.000 --> 00:00:17.000
+Each robot reserves cells along its route for specific times.
+
+00:00:17.000 --> 00:00:20.000
+The first closure adds six seconds to the shift.
+
+00:00:20.000 --> 00:00:24.000
+Now block the northern bypass too.
+
+00:00:24.000 --> 00:00:28.000
+With both lanes blocked, the amber robot takes the longest.
+
+00:00:28.000 --> 00:00:32.000
+All three can still deliver in 28 simulated seconds.
+
+00:00:32.000 --> 00:00:36.000
+Try a different closure and compare the arrival times.
+

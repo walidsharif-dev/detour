@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detour walkthrough · Walid Sharif</title>
+<meta name="description" content="Watch a 36-second demonstration of Detour with captions and a full text transcript. When should a robot wait?">
+<link rel="canonical" href="https://walidsharif-dev.github.io/detour/watch.html">
+<meta property="og:title" content="Detour walkthrough"><meta property="og:type" content="video.other">
+<meta property="og:description" content="Block a lane, follow three robots through timed reservations and replay their routes in a fictional port. Inspect conflicts one second at a time."><meta property="og:url" content="https://walidsharif-dev.github.io/detour/watch.html">
+<meta property="og:image" content="https://walidsharif-dev.github.io/detour/media/cover.jpg"><meta property="og:image:alt" content="The three harbour lanes and the central bypass around a closure">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#060c15;color:#f6f4ea;font:17px/1.5 system-ui,sans-serif;width:min(1180px,91%)}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.5rem 0;border-bottom:1px solid #263545}a{color:#8dd7ff;text-underline-offset:4px}a:focus-visible,video:focus-visible{outline:3px solid #ffc570;outline-offset:4px}h1{font-size:clamp(2.4rem,5vw,4.5rem);margin:.4rem 0;line-height:1.07;letter-spacing:-.06em}h2{font-size:1.2rem;margin:0 0 .8rem}small,time{color:#ffc570;font: .94rem ui-monospace,monospace}small{display:block;margin-top:2.4rem}p{margin:.6rem 0 1.5rem;color:#c3d2e1}section{display:grid;grid-template-columns:1.95fr 1fr;gap:2rem}video{display:block;width:100%;aspect-ratio:8/5;background:#0c1927;border-radius:.6rem}ol{padding:0;margin:0;list-style:none}li{display:flex;gap:.86rem;border-top:1px solid #233448;padding:.65rem 0;font-size:1rem;color:#d2dce7}time{padding-top:.17rem}footer{margin-top:2rem;border-top:1px solid #263545;border-bottom:0}@media(max-width:900px){section{grid-template-columns:1fr;gap:1.25rem}}
+</style></head>
+<body><nav aria-label="Portfolio"><a href="../night-shift/">Walid Sharif · Night Shift</a><a href="./index.html">Try Detour</a></nav>
+<main><small>36 seconds · Simulated data</small><h1>Detour</h1><p>When should a robot wait?</p>
+<section aria-label="Demonstration"><div>
+<video controls playsinline preload="none" poster="media/poster.jpg" aria-label="Detour silent demonstration with on-screen captions">
+<source src="media/demo.mp4" type="video/mp4"><track label="English" kind="captions" srclang="en" src="media/demo.vtt">
+<a href="media/demo.mp4">Download the MP4</a></video>
+<p><a href="media/demo.mp4" download>Save video</a> · <a href="media/demo.vtt" download>Captions</a></p>
+</div><div><h2>Transcript</h2><ol><li><time>00:00</time><span>How much time does a blocked lane cost a fleet?</span></li>
+<li><time>00:04</time><span>Three robots travel one cell per second. Playback runs at 2×.</span></li>
+<li><time>00:08</time><span>Close the middle lane. A* searches for a way around it.</span></li>
+<li><time>00:13</time><span>Each robot reserves cells along its route for specific times.</span></li>
+<li><time>00:17</time><span>The first closure adds six seconds to the shift.</span></li>
+<li><time>00:20</time><span>Now block the northern bypass too.</span></li>
+<li><time>00:24</time><span>With both lanes blocked, the amber robot takes the longest.</span></li>
+<li><time>00:28</time><span>All three can still deliver in 28 simulated seconds.</span></li>
+<li><time>00:32</time><span>Try a different closure and compare the arrival times.</span></li></ol></div></section></main>
+<footer><a href="https://github.com/walidsharif-dev/detour">Source and methods</a><a href="./index.html">Open the experiment</a></footer></body></html>

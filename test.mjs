@@ -84,3 +84,14 @@ test('Reassignment, stopped vehicles and congestion preserve occupancy and trace
   assert.equal(sealed.delivered,2);
   assert.equal(sealed.duration,40);
 });
+
+test('A bay that another robot will cross cannot be occupied permanently too early', () => {
+  const grid = (x, y) => x >= 0 && x <= 2 && y >= 0 && y <= 1;
+  const crossing = [[[0, 0], [0, 0], [1, 0], [2, 0]]];
+  // The bay at (1, 0) is free at t=1 but reserved at t=2.
+  assert.equal(route([1, 1], [1, 0], grid, crossing, 2), null);
+  const path = route([1, 1], [1, 0], grid, crossing, 3);
+  assert.equal(path.length - 1, 3);
+  assert.deepEqual(path.at(-1), [1, 0]);
+  collisionFree([{path}, {path: crossing[0]}], 3);
+});
