@@ -115,10 +115,10 @@ export function mount(root) {
       <select id="dt-bay">${[1,2,3,4].map(i=>`<option value="${i}" ${i===4?'selected':''}>Bay 0${i}</option>`).join('')}</select></div>
       <div class="dt-row"><button id="dt-block" class="primary" type="button"></button><button type="button" id="dt-reset">Reset</button></div>
       <details><summary>Edit a lane by coordinate</summary>
-        <div class="dt-row"><select id="dt-list" aria-label="Lane coordinates"></select><button id="dt-edit" type="button">Toggle</button></div>
+        <div class="dt-row"><select id="dt-list" aria-label="Lane coordinates"></select><button id="dt-edit" aria-label="Toggle selected lane closure" type="button">Toggle</button></div>
       </details>
       <div aria-live="polite" aria-atomic="true" id="dt-report"></div>
-      <a class="dt-art" id="dt-art">Turn this run into art <span aria-hidden="true">↗</span></a>
+      <a class="dt-art" id="dt-art">Turn this run into art</a>
     </section>
   </div>
   <details class="dt-method"><summary>How the fleet chooses a route</summary>
