@@ -28,6 +28,20 @@ A missing geographical path gives **No route**. A shortest path longer than the 
 
 Compare the [six priority orders](https://github.com/walidsharif-dev/night-shift#when-a-different-dispatch-order-helps) on the same grid in Night Shift. For example, block (12, 1) to reproduce a scheduling failure in the default order.
 
+## Follow the same shift into Lightwake
+
+Use Bay 04 and make the closures cumulative. Send each run to [Lightwake](https://walidsharif-dev.github.io/lightwake/) at full duration. A move counts one vehicle crossing an edge. Waiting consumes time without adding distance.
+
+| Closed cells | Final arrival | Fleet moves | Waits |
+| --- | ---: | ---: | ---: |
+| None | 16 s | 48 | 0 |
+| (6, 4) | 22 s | 54 | 0 |
+| (6, 4) and (6, 1) | 28 s | 72 | 1 |
+
+In the last row the arrivals are 22, 28 and 23 seconds. Their sum is 73 vehicle-seconds. One of those seconds is a wait, which explains the 72 moves.
+
+[Innovation Laboratory](https://walidsharif.com/lab/)
+
 ## Run and verify
 
 Use Node.js 24. The build needs no package downloads, hosted model or API key.
