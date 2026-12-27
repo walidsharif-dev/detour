@@ -59,8 +59,8 @@ node build.mjs
 
 Start from Bay 04, close (12, 1) and record each robot’s status. Explain why a complete path for a single robot can still fail with reservations.
 
-[Roadmap](ROADMAP.md) · [Issues](https://github.com/walidsharif-dev/detour/issues) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
+[Roadmap](ROADMAP.md) · [Issues](https://github.com/walidsharif-dev/detour/issues) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Editorial Policy](https://walidsharif.com/editorial-policy/)
 
 ## Credits
 
-This fictional experiment is part of [Night Shift](https://walidsharif-dev.github.io/night-shift/), a portfolio by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia. The project uses simulated data and was developed with assistance from OpenAI Codex. The GitHub mark identifies the profile link and belongs to GitHub. The recording shows the local application with simulated inputs. The code and artwork have no general reuse licence.
+This fictional experiment is part of [Night Shift](https://walidsharif-dev.github.io/night-shift/), a portfolio by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia. The project uses simulated data. The GitHub mark identifies the profile link and belongs to GitHub. The recording shows the local application with simulated inputs. The code and artwork have no general reuse licence.
